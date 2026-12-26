@@ -1,8 +1,15 @@
 ---
 name: project-discovery
-description: Establish repository context before unfamiliar or large work.
+description: Исследование незнакомого репозитория перед значимыми изменениями без редактирования файлов.
 ---
 
-# Project discovery
+# Исследование проекта
 
-Before implementing, read `AGENTS.md`, the technical specification, architecture, Git flow, README, package manifest, and current Git status when they exist. Identify the active branch, available scripts, route structure, data boundaries, tests, and existing conventions. Treat approved Figma and team documents as authority; do not infer missing requirements. Summarize blockers and unverified assumptions before broad changes.
+Применяйте навык перед крупной задачей или в незнакомом репозитории.
+
+1. Прочитайте `AGENTS.md`, `docs/technical-specification.md`, архитектуру, manifest и lockfile; проверьте состояние Git.
+2. Соберите факты о стеке, командах, маршрутах, слоях приложения, данных, локализации, тестах и переменных окружения. Для CPA отдельно проверьте доступность Figma и документации внешнего API. Значения секретов не выводите.
+3. Отметьте расхождения между документацией и кодом, отсутствующие настройки, риски доступа и непроверенные интеграции.
+4. Дайте краткий отчёт с путями к файлам; отделяйте факты от предположений.
+
+Это навык только для чтения. Не меняйте проект без задачи пользователя.

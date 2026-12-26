@@ -1,3 +1,10 @@
-# Next.js
+# Next.js App Router
 
-Use App Router conventions. Keep server-only code and secrets out of Client Components. Consult current documentation through Context7 before using unfamiliar or version-sensitive Next.js APIs. Preserve metadata, error, loading, and route conventions specified by the project.
+- Server Components используйте по умолчанию. Границу `use client` ставьте только там, где нужны браузерные API, события, SWR, формы или анимации.
+- Маршруты, layouts, metadata, loading и error boundaries держите в `src/app`; общие части выносите из route-файлов.
+- Динамические параметры и входные данные Route Handlers проверяйте на сервере. Секреты и привилегированные запросы не передавайте клиенту.
+- Определяйте правила кеширования и обновления данных явно; не дублируйте одну и ту же загрузку на сервере и в SWR без причины.
+- Используйте Turbopack как штатный сборщик проекта; не добавляйте конфигурацию Webpack без конкретной необходимости и проверки.
+- Для локализованных маршрутов согласуйте структуру `app` с правилами next-intl и документом архитектуры.
+- Английская версия доступна на `/`, русская — на `/ru`. Сохраняйте прямой переход к секции по hash и возможность перейти по локальной ссылке на другом языке.
+- Внешний CPA API вызывайте из серверного слоя; Route Handler для формы и SWR не должен раскрывать `CPA_API_KEY`.

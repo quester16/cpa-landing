@@ -1,3 +1,7 @@
 # React
 
-Use server components unless browser APIs, local interactivity, or client-only state require a Client Component. Keep state minimal and close to its consumer. Use stable keys, avoid derived state where a calculation suffices, and keep components focused and accessible.
+- Делайте компоненты узко сфокусированными; собирайте страницы из составных и общих компонентов.
+- Локальное состояние используйте для UI, SWR — для клиентского серверного состояния.
+- Не храните производные значения в state без причины и не используйте effects для вычислений, которые можно выполнить при рендере.
+- Очищайте подписки, таймеры и анимации; используйте стабильные ключи списков.
+- Сначала выбирайте семантический HTML и доступные имена элементов, затем добавляйте ARIA там, где это необходимо.

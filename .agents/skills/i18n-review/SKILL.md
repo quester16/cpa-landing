@@ -1,8 +1,16 @@
 ---
 name: i18n-review
-description: Review CPA internationalization changes.
+description: Ревью изменений next-intl: ключи переводов, локализованные маршруты, форматирование и длина текста.
 ---
 
-# Internationalization review
+# Ревью локализации
 
-Read `AGENTS.md` and `.codex/rules/i18n.md`. Verify both `/` and `/ru`, including navigation, locale-specific links, page metadata, user-facing strings, plural or date formatting where applicable, and fallback behavior. Check that strings are not accidentally mixed between languages and report missing translations separately from layout defects.
+Применяйте при добавлении языков, изменении сообщений или маршрутов с локалью.
+
+1. Проверьте две текущие локали CPA: `en` на `/` и `ru` на `/ru`, а также расположение каталогов сообщений.
+2. Сравните ключи и параметры подстановки между локалями; найдите захардкоженные пользовательские строки в затронутых компонентах.
+3. Проверьте язык навигации, metadata, ошибок и пустых состояний. Прямые ссылки с hash должны открывать нужную секцию и после переключения языка.
+4. Откройте затронутые страницы на узком экране: длинные переводы не должны ломать разметку.
+5. Сообщите только проверенные находки с путями к файлам. Не придумывайте переводов, если смысл продукта не определён.
+
+Навык не разрешает менять существующие тесты или публиковать изменения без задачи пользователя.

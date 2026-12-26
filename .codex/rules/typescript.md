@@ -1,3 +1,7 @@
 # TypeScript
 
-Keep TypeScript strict. Avoid `any`, unsafe assertions, and ignored errors. Model API boundaries with explicit types and narrow unknown values. Prefer clear, composable functions and keep client/server types separated when they carry different concerns.
+- Работайте в `strict` mode; не используйте `any` и утверждения типа для сокрытия ошибок.
+- Описывайте входные и выходные данные на границах модулей; недоверенные данные проверяйте до использования.
+- Для состояний с разными вариантами применяйте явные типы и discriminated unions, когда это упрощает проверки.
+- Не выдавайте типы внутренних SDK или базы данных за публичные API-контракты.
+- После изменения типов запускайте доступную проверку TypeScript.

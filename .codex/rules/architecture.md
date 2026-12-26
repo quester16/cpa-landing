@@ -1,3 +1,11 @@
-# Architecture
+# Архитектура
 
-Use folder by type. Keep route files thin; place small reusable UI in `src/shared/ui`. Do not invent module boundaries: read `docs/architecture.md` first when present and ask before material architecture changes. Prefer server components by default and keep external API access on the server.
+- Перед значимым изменением прочитайте `docs/architecture.md` и фактическую структуру репозитория.
+- Сверяйте решение с `docs/technical-specification.md` и Figma; ТЗ задаёт четыре секции, два языка и различия desktop/mobile.
+- Используйте Next.js App Router. В `src/app` держите маршруты, layouts, metadata, providers и Route Handlers.
+- Организуйте остальной код по типу ответственности: `components`, `hooks`, `lib`, `types`, `styles`, `i18n` и необходимые проекту каталоги.
+- Мелкие переиспользуемые UI primitives размещайте в `src/shared/ui`; большие составные компоненты — в `src/components`.
+- Не смешивайте запросы, продуктовую логику и крупную разметку в одном компоненте.
+- Используйте alias `@/*`, если он настроен. Новые каталоги создавайте по необходимости, без пустых шаблонов.
+- Если фактическая архитектура отличается от черновика, сначала обновите документацию или объясните выбранное отклонение.
+- Держите интеграцию с внешним CPA API на серверной границе. Локальная база данных и пользовательская авторизация пока не входят в продукт.

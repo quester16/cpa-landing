@@ -1,8 +1,15 @@
 ---
 name: nextjs-data-review
-description: Review Next.js data boundaries and CPA API safety.
+description: Ревью границ Server Components, Fetch, SWR и клиентского кеша при изменениях загрузки данных в Next.js.
 ---
 
-# Next.js data review
+# Ревью потока данных
 
-Read `AGENTS.md`, `nextjs.md`, `data-fetching.md`, and `security-and-api.md`. Trace data from the external API to UI. Confirm secrets stay server-only, request and response data are validated, cache and revalidation semantics are intentional, and loading/error/empty states are handled. Do not log secret values or issue mutating external requests during review.
+Применяйте при изменениях server/client границ, Fetch-слоя, SWR-ключей и mutations.
+
+1. Проследите источник данных от сервера или API до компонента и обратное обновление после действия пользователя.
+2. Проверьте, что `CPA_API_KEY` и заголовок `x-api-key` остаются на сервере; совпадают ли SWR-ключи с параметрами запроса и локалью. Внешний API сейчас поддерживает `en` и `ru`.
+3. Проверьте обработку HTTP-ошибок, loading/empty/error состояния и холодного старта до 30–40 секунд. Для mutations проверьте повторную проверку кеша и откат оптимистического изменения.
+4. Отметьте лишние запросы и дублирующую загрузку на сервере и клиенте с конкретными файлами.
+
+Проводите ревью без изменения кода, если пользователь запросил только проверку. Не отправляйте реальные заявки через `POST /form` ради аудита.

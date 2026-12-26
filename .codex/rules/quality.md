@@ -1,3 +1,10 @@
-# Quality baseline
+# Качество
 
-Use strict TypeScript, accessible semantic markup, and mobile-first responsive behavior. Make the smallest focused change, preserve unrelated work, and verify with available checks. Do not claim a check passed unless it was run successfully.
+- Делайте минимальное целостное изменение, сохраняя существующие контракты.
+- Проверяйте diff на секреты, посторонние файлы и непреднамеренные изменения.
+- Не подавляйте ошибки типов, lint или runtime без документированной причины.
+- Запускайте релевантные проверки, а для существенных изменений — все доступные lint, typecheck, test и build команды проекта.
+- Для UI-изменений проверяйте затронутый сценарий в браузере, включая мобильную ширину.
+- Сообщайте пользователю фактический результат проверки и ограничения, не называйте непроверенное готовым.
+- Для CPA проверяйте Lighthouse на mobile и desktop: Performance ≥ 75, Accessibility, Best Practices и SEO ≥ 90. Анимации и изображения оптимизируйте по измеренным проблемам.
+- Проверяйте поведение на ноутбуке 13 дюймов и в современных браузерах с ориентиром на Baseline Widely Available. В финальном коде не оставляйте комментарии и `console.*`, как требует ТЗ.

@@ -1,3 +1,9 @@
-# Workflow
+# Рабочий процесс и Git
 
-Inspect the current branch and working tree before edits. Work only in a task branch and make atomic commits. Read local documentation before implementation, update existing affected documentation, and inspect the final diff for secrets, accidental files, and unrelated changes. Never merge or delete branches/worktrees without owner approval.
+- Перед существенной задачей изучите `AGENTS.md`, архитектуру, команды и фактические ограничения репозитория.
+- Сверяйтесь с `docs/technical-specification.md` до реализации поведения. Для визуальных и анимационных задач проверяйте соответствующие страницы Figma; если макет недоступен, отметьте ограничение.
+- Если `docs/git-flow.md` существует, следуйте ему. Работайте в ветке задачи, не пишите код напрямую в `main`, `master` или `dev`.
+- При параллельной работе создавайте отдельный worktree для каждого процесса. После крупных логических блоков делайте атомарные коммиты.
+- Не сливайте ветку и не удаляйте worktree без явного разрешения владельца. Настройки агентов передавайте через отдельную ветку и Pull Request.
+- Держите зависимости минимальными; не добавляйте production-зависимости для задач, решаемых текущим стеком.
+- После задачи обновляйте `docs/progress.md`, если он существует, и затронутую документацию. Не переносите в проект исходники, секреты или историю другого продукта.

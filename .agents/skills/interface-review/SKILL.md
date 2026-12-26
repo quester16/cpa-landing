@@ -1,8 +1,16 @@
 ---
 name: interface-review
-description: Review a finished CPA interface against requirements and browser evidence.
+description: Проверка готового интерфейса Next.js на мобильных и широких экранах, доступность и корректность GSAP-взаимодействий.
 ---
 
-# Interface review
+# Проверка интерфейса
 
-Read `AGENTS.md`, the relevant specification, Figma Components and Animations tabs, and frontend/animation rules. Run the application where possible and inspect desktop, mobile, and a 13-inch laptop viewport. Check layout, responsive behavior, keyboard navigation, focus, reduced motion, errors, and console/network failures. Report evidence and issues; do not change product scope while reviewing.
+Применяйте после значимого изменения UI или по запросу на визуальное ревью.
+
+1. Запустите проект доступной командой и откройте затронутый сценарий в браузере. При баге сначала воспроизведите его.
+2. Проверьте мобильную и широкую ширину, особенно ноутбук 13 дюймов: переполнение, высоту четырёх desktop-секций, стабильность изображений, длинные переводы, focus, клавиатуру, формы и loading/error/empty состояния.
+3. Проверьте один переход на шаг колеса, обратный переход, прямой URL с hash, работу ссылок между языками, модальные окна и фон. На мобильных должны остаться только две текстовые анимации из ТЗ; проверьте `prefers-reduced-motion`.
+4. Проверьте консоль и сетевые ошибки. Для GSAP проверьте повторное монтирование и очистку эффектов. После появления приложения измерьте Lighthouse на mobile и desktop относительно порогов ТЗ.
+5. Зафиксируйте конкретные дефекты со страницей, размером экрана и ожидаемым поведением. Если пользователь поручил исправление, внесите минимальную правку и повторите сценарий.
+
+Скриншоты используйте, когда они помогают оценить визуальный результат. Не считайте отсутствие ошибок в консоли доказательством правильной композиции.

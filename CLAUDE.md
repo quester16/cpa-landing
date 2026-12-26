@@ -1,3 +1,5 @@
-# CPA agent entry point
+# TEAM agent entrypoint
 
-Read [AGENTS.md](AGENTS.md) before every task. Follow its rule-routing table, open the matching `.codex/rules/` files, and use `.agents/skills/` only through their `SKILL.md` instructions. Team documents in `docs/` override general guidance.
+Перед любой задачей прочитайте [AGENTS.md](AGENTS.md) и подключите тематические файлы из `.codex/rules/` по таблице в нём. Главные ограничения: общайтесь с пользователем по-русски; код и идентификаторы пишите по-английски; не меняйте существующие тесты без явного разрешения; не публикуйте секреты; работайте в отдельной Git-ветке и не выполняйте merge без разрешения.
+
+При значимом изменении сначала прочитайте `docs/architecture.md`, если файл существует. Навыки проекта находятся в `.agents/skills/` и применяются по назначению. Если инструкции расходятся, следуйте более конкретному требованию пользователя и сообщайте о конфликте.
