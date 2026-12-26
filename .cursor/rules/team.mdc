@@ -1,0 +1,6 @@
+---
+description: CPA project guidance entry point
+alwaysApply: true
+---
+
+Read `AGENTS.md` before work. Load the task-specific `.codex/rules/*.md` files from its routing table and read the relevant `.agents/skills/*/SKILL.md` before using a project skill. Team documents in `docs/` override general guidance.
