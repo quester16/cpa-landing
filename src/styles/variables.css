@@ -1,0 +1,33 @@
+:root {
+  --color-background: #14091a;
+  --color-ink: #0c090e;
+  --color-text: #fff;
+  --color-muted: rgb(255 255 255 / 70%);
+  --color-yellow: #fee97d;
+  --color-purple: #9e13e0;
+  --container-width: 1340px;
+  --gutter: 16px;
+  --font-size-body: 1rem;
+  --font-size-hero: clamp(2rem, 10.5vw, 2.375rem);
+}
+
+@media (width >= 768px) {
+  :root {
+    --gutter: 24px;
+    --font-size-hero: 3rem;
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    --gutter: 30px;
+    --font-size-hero: 3.75rem;
+  }
+}
+
+@media (width >= 1440px) {
+  :root {
+    --font-size-body: 1.25rem;
+    --font-size-hero: 5rem;
+  }
+}
