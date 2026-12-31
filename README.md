@@ -19,11 +19,14 @@ npm run dev
 
 ## Команды
 
-```bash
-npm run lint   # Проверка кода
-npm run build  # Production-сборка
-npm run start  # Запуск production-сборки после build
-```
+| Команда | Назначение |
+| --- | --- |
+| `npm run lint` | Проверка ESLint и Stylelint |
+| `npm run lint:css` | Проверка CSS через Stylelint |
+| `npm run format:check` | Проверка форматирования без изменения файлов |
+| `npm run format` | Форматирование файлов и сортировка импортов |
+| `npm run build` | Production-сборка и проверка TypeScript |
+| `npm start` | Запуск production-сборки |
 
 Отдельные команды тестов и проверки типов в `package.json` этой ветки пока не определены. `npm run build` включает проверку TypeScript.
 
@@ -32,3 +35,9 @@ npm run start  # Запуск production-сборки после build
 Начните с [AGENTS.md](AGENTS.md): в нём указано, какие из шести тематических правил в `.agents/rules/` читать для задачи. Навыки проверки и исследования находятся в `.agents/skills/`. Подробнее об устройстве инструкций — в [docs/ai-agents.md](docs/ai-agents.md).
 
 Командные ТЗ, архитектура и Git flow имеют приоритет, когда доступны. Не помещайте ключ `CPA_API_KEY` в Git, клиентский код или сообщения.
+
+## Документация
+
+- [Архитектура и алиасы](docs/architecture.md)
+- [План интеграции API](docs/api.md)
+- [Договорённости по разработке и Pull Request](docs/conventions.md)

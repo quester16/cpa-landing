@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<mask id="mask0_0_655" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
+<rect id="BG" width="1440" height="900" fill="#14091A"/>
+</mask>
+<g mask="url(#mask0_0_655)">
+<ellipse id="Ellipse 20" cx="1080.44" cy="192.333" rx="593.778" ry="593.333" fill="url(#paint0_radial_0_655)" fill-opacity="0.2"/>
+<ellipse id="Ellipse 21" cx="81.7778" cy="707.222" rx="593.778" ry="593.333" fill="url(#paint1_radial_0_655)" fill-opacity="0.2"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_655" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080.44 192.333) rotate(90) scale(593.333 593.778)">
+<stop stop-color="#14091A"/>
+<stop offset="1" stop-color="#14091A" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_655" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(81.7778 707.222) rotate(90) scale(593.333 593.778)">
+<stop stop-color="#14091A"/>
+<stop offset="1" stop-color="#14091A" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
