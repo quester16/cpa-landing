@@ -1,8 +1,0 @@
----
-description: Read TEAM project guidance before any change
-alwaysApply: true
----
-
-Read `AGENTS.md` before work and load the relevant `.codex/rules/*.md` files from its routing table. Read `docs/architecture.md` before architectural changes. Use `.agents/skills/` for matching review workflows.
-
-Communicate in Russian; write code and identifiers in English. Do not edit existing tests without explicit user authorization. Keep secrets out of Git and output. Work in a task branch; do not merge without owner approval. Run the available checks and verify UI changes in a browser.

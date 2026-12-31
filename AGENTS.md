@@ -22,30 +22,25 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Sources of truth
 
-Read existing team documents before making a meaningful change. `docs/technical-specification.md` is the product requirements source of truth; `docs/architecture.md` defines the current folder-by-type boundaries; and `docs/git-flow.md` defines the base branch and contribution flow. These documents take priority over this guide. They are not present in the initial repository yet, so do not invent or replace them.
+Read the existing team specification, architecture, and Git workflow before a meaningful change. Team documents take priority over this guide. If a document is absent or unavailable, report that limitation and do not invent its contents.
 
 The team-approved direction is Next.js App Router, React, TypeScript strict, folder by type, `src/shared/ui` for small reusable UI, mobile-first CSS Modules, Turbopack, and documentation in `docs/`. Planned project libraries and details remain subject to the team documents when they are added.
 
-CPA is an interactive Figma-based landing page: English lives at `/`, Russian at `/ru`, and mobile behavior may differ from desktop. Verify the Figma **Components** and **Animations** tabs; do not infer design details. Content comes from an external CPA API. `CPA_API_KEY` is server-only: never put it in `NEXT_PUBLIC_*`, client code, Git, output, or reports. Local database, payments, store, and end-user authentication are out of scope unless the specification changes.
+CPA is an interactive Figma-based landing page: English lives at `/`, Russian at `/ru`, and mobile behavior may differ from desktop. Verify the Figma **Components** and **Animations** tabs; do not infer design details. Content comes from an external CPA API. `CPA_API_KEY` is server-only: never put it in `NEXT_PUBLIC_*`, client code, Git, output, or reports.
 
 ## Rule routing
 
-Before every change, read `.codex/rules/architecture.md` and `.codex/rules/quality.md`, then add the rules for the task below.
+Before every change, read `.agents/rules/architecture.md` and `.agents/rules/quality.md`, then add the rules for the task below. All filenames in the table are relative to `.agents/rules/`.
 
 | Task | Required additional rules |
 | --- | --- |
-| Any code or configuration change | `workflow.md`; `typescript.md` when touching TypeScript |
-| App Router, routes, layouts, metadata, server handlers | `nextjs.md`, `security-and-api.md` |
-| React components or state | `react.md`, `frontend.md` |
-| Fetch, SWR, cache, data refresh | `data-fetching.md`, `security-and-api.md` |
-| Translations, locale routes, formatting | `i18n.md` |
-| Forms and validation | `forms.md`, `frontend.md` |
-| CSS Modules, responsive work, accessibility | `frontend.md` |
-| GSAP, section transitions, modals | `animation.md`, `frontend.md` |
-| API, external services, secrets | `security-and-api.md` |
+| Any code or configuration change | `workflow.md` |
+| App Router, routes, server handlers | `architecture.md`, `security-and-api.md` |
+| UI, translations, forms, accessibility or animation | `frontend.md` |
+| Fetch, SWR, API, external services or secrets | `security-and-api.md` |
 | Tests and change verification | `testing.md`, `workflow.md` |
 
-Read `docs/architecture.md` before architectural changes and `Design.md` when it exists and visual-language work is involved. Read database or payments documentation before changing those areas and update it in the same task.
+Read the team architecture and design documentation when available before changing those areas. If a required document is missing, report it and seek the relevant requirements rather than assuming them.
 
 ## Skills
 
@@ -61,6 +56,6 @@ Read the relevant `SKILL.md` before using a project skill. Use `project-discover
 - Never expose secrets, tokens, personal data, or `.env.local` contents. Do not leave `console.*` calls or implementation comments in final production code when the specification prohibits them.
 - Use Context7 for current library or API documentation when available. For browser-facing defects, reproduce, inspect console/network/DOM state, make the smallest appropriate fix, and verify again.
 
-## Agent-specific entry points
+## Agent configuration
 
-`CLAUDE.md`, `GEMINI.md`, `.cursor/rules/team.mdc`, and `.github/copilot-instructions.md` are thin pointers to this file. Their purpose is compatibility with each tool, not a second policy source. See `docs/ai-agents.md` for the layout and maintenance rules.
+See `docs/ai-agents.md` for the layout and maintenance rules.
