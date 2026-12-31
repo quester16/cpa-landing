@@ -16,46 +16,46 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-# CPA: AI agent guide
+# CPA: правила для AI-агентов
 
-`AGENTS.md` is the single entry point for repository guidance. Communicate with users in Russian. Write code, identifiers, filenames, comments, and developer-facing technical documentation in English unless a more specific project document says otherwise.
+`AGENTS.md` — единая точка входа в инструкции проекта. Общайтесь с пользователем по-русски. Код, идентификаторы, имена файлов и комментарии пишите по-английски. Правила и рабочую документацию ведите по-русски, пока команда не выберет другой язык.
 
-## Sources of truth
+## Источники требований
 
-Read the existing team specification, architecture, and Git workflow before a meaningful change. Team documents take priority over this guide. If a document is absent or unavailable, report that limitation and do not invent its contents.
+Перед значимыми изменениями изучите доступные командные ТЗ, архитектуру и Git flow. Командные документы имеют приоритет над этими инструкциями. Если документ отсутствует или недоступен, сообщите об этом и не придумывайте его содержимое.
 
-The team-approved direction is Next.js App Router, React, TypeScript strict, folder by type, `src/shared/ui` for small reusable UI, mobile-first CSS Modules, Turbopack, and documentation in `docs/`. Planned project libraries and details remain subject to the team documents when they are added.
+Команда выбрала Next.js App Router, React, TypeScript strict, архитектуру folder by type, `src/shared/ui` для мелких общих элементов, CSS Modules с подходом mobile first, Turbopack и документацию в `docs/`. Уточняйте планируемые библиотеки и детали по командным документам.
 
-CPA is an interactive Figma-based landing page: English lives at `/`, Russian at `/ru`, and mobile behavior may differ from desktop. Verify the Figma **Components** and **Animations** tabs; do not infer design details. Content comes from an external CPA API. `CPA_API_KEY` is server-only: never put it in `NEXT_PUBLIC_*`, client code, Git, output, or reports.
+CPA — интерактивный лендинг по макету Figma: английская версия находится на `/`, русская — на `/ru`, поведение на мобильных и desktop может различаться. Проверяйте вкладки Figma **Components** и **Animations**, не додумывайте детали макета. Контент поступает из внешнего CPA API. `CPA_API_KEY` доступен только серверу: не размещайте его в `NEXT_PUBLIC_*`, клиентском коде, Git, выводе команд или отчётах.
 
-## Rule routing
+## Какие правила читать
 
-Before every change, read `.agents/rules/architecture.md` and `.agents/rules/quality.md`, then add the rules for the task below. All filenames in the table are relative to `.agents/rules/`.
+Перед любыми изменениями прочитайте `.agents/rules/architecture.md` и `.agents/rules/quality.md`, затем добавьте правила для задачи из таблицы. Все имена файлов в таблице указаны относительно `.agents/rules/`.
 
-| Task | Required additional rules |
+| Задача | Дополнительные правила |
 | --- | --- |
-| Any code or configuration change | `workflow.md` |
-| App Router, routes, server handlers | `architecture.md`, `security-and-api.md` |
-| UI, translations, forms, accessibility or animation | `frontend.md` |
-| Fetch, SWR, API, external services or secrets | `security-and-api.md` |
-| Tests and change verification | `testing.md`, `workflow.md` |
+| Изменения кода или конфигурации | `workflow.md` |
+| App Router, маршруты, серверные обработчики | `architecture.md`, `security-and-api.md` |
+| Интерфейс, переводы, формы, доступность или анимация | `frontend.md` |
+| Fetch, SWR, API, внешние сервисы или секреты | `security-and-api.md` |
+| Тесты и проверка изменений | `testing.md`, `workflow.md` |
 
-Read the team architecture and design documentation when available before changing those areas. If a required document is missing, report it and seek the relevant requirements rather than assuming them.
+Перед изменением архитектуры или визуального языка прочитайте соответствующую командную документацию, если она доступна. Если необходимого документа нет, сообщите об этом и уточните требования.
 
-## Skills
+## Навыки
 
-Read the relevant `SKILL.md` before using a project skill. Use `project-discovery` for an unfamiliar repository or large change, `interface-review` to review a finished interface, `i18n-review` for translation changes, and `nextjs-data-review` for Next.js data-flow reviews. Skills define a workflow; they do not grant permissions beyond the task.
+Перед использованием навыка прочитайте соответствующий `SKILL.md`. Используйте `project-discovery` для незнакомого репозитория или крупной задачи, `interface-review` для проверки готового интерфейса, `i18n-review` для изменений переводов и `nextjs-data-review` для проверки потока данных Next.js. Навыки задают порядок работы и не расширяют разрешения пользователя.
 
-## Working agreement
+## Рабочие договорённости
 
-- Check `docs/git-flow.md` when it exists. Work on a task branch; never commit directly to `main`, `master`, or `dev`, merge, or delete a worktree without explicit owner approval.
-- Make atomic commits. Do not edit or delete an existing test after its creation without explicit authorization.
-- Before handoff, run available lint, typecheck, test, and build commands. For meaningful UI changes, inspect mobile, desktop, and a 13-inch laptop viewport in a browser. Do not send forms to a real API during manual checks unless necessary.
-- Ask for approval before destructive or hard-to-reverse work, material architecture or public API changes, persisted-data changes, or production dependencies.
-- Update existing relevant documentation and `docs/progress.md` when it exists. Do not create project documents solely to satisfy this guide.
-- Never expose secrets, tokens, personal data, or `.env.local` contents. Do not leave `console.*` calls or implementation comments in final production code when the specification prohibits them.
-- Use Context7 for current library or API documentation when available. For browser-facing defects, reproduce, inspect console/network/DOM state, make the smallest appropriate fix, and verify again.
+- Следуйте командному Git flow, если он доступен. Работайте в ветке задачи; не коммитьте напрямую в `main`, `master` или `dev`, не сливайте ветки и не удаляйте worktree без явного разрешения владельца.
+- Делайте атомарные коммиты. Не меняйте и не удаляйте существующие тесты без явного разрешения.
+- Перед передачей запускайте доступные команды lint, typecheck, test и build. Для значимых изменений интерфейса проверяйте его в браузере на мобильной ширине, desktop и экране ноутбука 13 дюймов. Не отправляйте форму в реальный API при ручной проверке без необходимости.
+- Согласовывайте разрушительные или трудные для отмены действия, существенные изменения архитектуры, публичных API, сохраняемых данных и production-зависимостей.
+- Обновляйте существующую затронутую документацию и журнал изменений, если он есть. Не создавайте документы исключительно ради выполнения этого правила.
+- Не публикуйте секреты, токены, персональные данные или содержимое `.env.local`. Не оставляйте `console.*` и комментарии в итоговом коде, если это запрещено ТЗ.
+- Сверяйте актуальные API библиотек с Context7, если он доступен. При ошибках интерфейса воспроизведите проблему, проверьте консоль, сеть и состояние DOM, внесите минимальное исправление и повторите проверку.
 
-## Agent configuration
+## Настройка агентов
 
-See `docs/ai-agents.md` for the layout and maintenance rules.
+Назначение файлов и порядок их поддержки описаны в `docs/ai-agents.md`.
